@@ -1,0 +1,5 @@
+{ pkgs, inputs, ... };
+{
+  service.tailscale.enable = true;
+  service.tailscale.authKeyFile = "~.keys/tailscale_key"
+}
