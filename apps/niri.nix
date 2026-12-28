@@ -1,61 +1,51 @@
-{ pkgs, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 {
-  # Disable the X11 windowing system.
-  services.xserver.enable = false;
-  # Enable the GNOME Desktop Environment.
-  #services.displayManager.gdm.enable = true;
-  services.displayManager.sddm = {
-	enable = true;
-	wayland.enable= true;
+  programs.niri.enable = true;
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
   };
-  #services.displayManager.autoLogin = true;
-  #services.displayManager.autoLogin = "Sisyphus";
-  services.desktopManager.gnome.enable = true;
-  # Remove unneeded gnome packages
-  environment.gnome.excludePackages = with pkgs; [
-    #baobab      # disk usage analyzer
-    cheese      # photo booth
-    #eog         # image viewer
-    epiphany    # web browser
-    #gedit       # text editor
-    #simple-scan # document scanner
-    #totem       # video player
-    yelp        # help viewer
-    #evince      # document viewer
-    #file-roller # archive manager
-    geary       # email client
-    #seahorse    # password manager
 
-    # these should be self explanatory
-    #gnome-calculator
-    gnome-calendar
-    #gnome-characters
-    #gnome-clocks
-    gnome-contacts
-    #gnome-font-viewer
-    gnome-logs
-    gnome-maps
-    gnome-music
-    #gnome-photos
-    #gnome-screenshot
-    #gnome-system-monitor
-    gnome-weather
-    gnome-disk-utility
-    gnome-connections
-    gnome-tour
-  ];
+  home-manager.users.Sisyphus = { config, ... }: {
+    imports = [ inputs.niri.homeModules.niri ];
 
-  programs.dconf.profiles.user.databases = [
-    {
-      settings = {
-        "org/gnome/mutter" = {
-          experimental-features = [
-            "scale-monitor-framebuffer" 
-            "variable-refresh-rate"
-            "xwayland-native-scaling"
-          ];
-        };
+    programs.niri.settings = {
+      input = {
+        keyboard.xkb.layout = "us";
+        touchpad.tap = true;
       };
-    }
-  ];
+
+      outputs."eDP-1" = {
+        scale = 1.0;
+      };
+
+      layout = {
+        gaps = 16;
+        center-focused-column = "never";
+        preset-column-widths = [
+          { proportion = 0.33333; }
+          { proportion = 0.5; }
+          { proportion = 0.66667; }
+        ];
+      };
+
+      spawn-at-startup = [
+        { command = [ "waybar" ]; }
+      ];
+
+      binds = with config.lib.niri.actions; {
+        "Mod+Return".action = spawn "alacritty";
+        "Mod+D".action = spawn "fuzzel";
+        "Mod+Q".action = close-window;
+        "Mod+Left".action = focus-column-left;
+        "Mod+Right".action = focus-column-right;
+        "Mod+Shift+Left".action = move-column-left;
+        "Mod+Shift+Right".action = move-column-right;
+        "Mod+1".action = focus-workspace 1;
+        "Mod+2".action = focus-workspace 2;
+        "Mod+Shift+E".action = quit;
+      };
+    };
+  };
 }

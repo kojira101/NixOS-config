@@ -1,9 +1,21 @@
+{ 
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ... }:
+
+
 {
-  imports = [ ];
+  # imports = [ ];
   options = { };
   config = { };
-	networking.firewall = {
-	  enable = true;
-	  }
+  networking.firewall = {
+	enable = true;
+  }
+  environment.etc = {
+	"resolve.conf".text = "nameserver 1.1.1.1\n";
+  };
+  networking.nftables.enable
 	
 }

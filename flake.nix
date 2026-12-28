@@ -9,13 +9,30 @@
 			url = "github:youwen5/zen-browser-flake";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+
+		# Niri
+	   	niri = {
+			url =  "github:sodiboo/niri-flake";
+	        inputs.nixpkgs.follows = "nixpkgs";
+	    };
+
+		#Winapps
+	    winapps = {
+			url = "github:winapps-org/winapps";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		#lazyvim
+		lazyvim.url = "github:pfassina/lazyvim-nix";
+		
     };
 
-	outputs = {nixpkgs, home-manager, ...} @ inputs:
+	outputs = {nixpkgs, home-manager, lazyvim, ...} @ inputs: #if lazy vim is added, then add lazyvim after home-manager
 	let
 		lib = nixpkgs.lib;
 		system = "x86_64-linux";
 		pkgs = nixpkgs.legacyPackages.${system};
+
 	in {
 		nixosConfigurations = {
 			imlost = lib.nixosSystem {
@@ -27,6 +44,7 @@
 		homeConfigurations = {
 			Sisyphus = home-manager.lib.homeManagerConfiguration {
 				inherit pkgs;
+				extraSpecialArgs = { inherit inputs; };
 				modules = [ ./home.nix ];
 			}; 
 			

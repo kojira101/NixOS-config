@@ -1,0 +1,29 @@
+{ inputs, pkgs, system ? pkgs.system, ... }:
+{
+  virtualisation.docker = {
+    enable = true;
+    rootless = {
+      enable = true;
+      setSocketVariable = true;
+    };
+  };
+
+  users.users.account.extraGroups = [ "kvm" ];
+  boot.kernelModules = [ "ip_tables" "iptable_nat" ];
+
+  environment.systemPackages = with pkgs; [
+    freerdp3
+    iproute2
+    libnotify
+    netcat
+    dialog
+    inputs.winapps.packages."${system}".winapps
+    inputs.winapps.packages."${system}"."winapps-launcher"
+  ];
+
+  nix.settings = {
+    substituters = [ "https://winapps.cachix.org/" ];
+    trusted-public-keys = [ "winapps.cachix.org-1:HI82jWrXZsQRar/PChgIx1unmuEsiQMQq+zt05CD36g=" ];
+    trusted-users = [ "account" ];
+  };
+}

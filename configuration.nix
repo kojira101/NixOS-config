@@ -6,10 +6,11 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       # ./general-applications.nix
+	  #./apps/niri.nix
 	  ./apps/gnome.nix
 	  ./apps/pkgs.nix
 	  ./apps/tailscale.nix
-	  #./apps/docker.nix
+	  ./apps/docker.nix
 	  #./firewall/firewall.nix
     ];
 
@@ -19,16 +20,14 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  environment.etc = {
-	"resolve.conf".text = "nameserver 1.1.1.1\n";
-  };
-
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "imlost";
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/New_York";
+  
+  services.openssh.enable = true;
 
   programs.ssh.askPassword = lib.mkForce "";
   
