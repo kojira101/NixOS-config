@@ -31,6 +31,7 @@
 	wine
 	openssl
 	xxd
+	kitty
 
  	qemu
   	syncthing

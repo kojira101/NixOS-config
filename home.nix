@@ -3,12 +3,18 @@
 
 {
   imports = [ inputs.lazyvim.homeManagerModules.default ];
-  programs.lazyvim.enable = true;
+  programs.lazyvim = {
+	enable = true;
+	configFiles = ./LazyVim;
+  };
 
   home.username = "Sisyphus";
   home.homeDirectory = "/home/Sisyphus";
   home.stateVersion = "25.11"; # Please read the comment before changing.
+
+  fonts.fontconfig.enable = true;
   home.packages = [
+	pkgs.nerd-fonts.jetbrains-mono
   ];
   home.file = {
   };
@@ -23,20 +29,6 @@
 		".." = "cd ..";
 	};
   };
-
- home.file."~/.vimrc".text = ''
- nmap ; :
- inoremap jj <Esc>
- set relativenumber
- set tabstop=4
- syntax on
- '';
-  # home.file"~/.vimrc".source - ./vimrc not sure how this one works
-  
-
-
-
-
 
   programs.home-manager.enable = true;
 }
