@@ -57,7 +57,7 @@
 	  shellAliases = {
 	  	ll = "ls -l";
 	  	".." = "cd ..";
-      rebuild = "sudo nixos-rebuild switch && home-manager switch --flake ~./dotfiles"
+      rebuild = "sudo nixos-rebuild switch && home-manager switch --flake ~./dotfiles";
 	  };
   };
 
