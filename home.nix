@@ -11,28 +11,29 @@
   home.username = "Sisyphus";
   home.homeDirectory = "/home/Sisyphus";
   home.stateVersion = "25.11"; # Please read the comment before changing.
-
+  nixpkgs.config.allowUnfree = true;
   fonts.fontconfig.enable = true;
-  home.packages = [
-	pkgs.nerd-fonts.jetbrains-mono
+
+  home.packages = with pkgs;[
+	  nerd-fonts.jetbrains-mono
     texliveMedium
     zathura
     #emacs 
     dig
     gcc
-    gdb
+    # gdb
     python3
     ltspice
     wine
     xxd
     syncthing
-    clang
+    # clang-tools
     gnuradio
     darktable
     krita
     #rstudio
     wireshark
-    jupyter
+    # jupyter
     ghidra
     terraform
     ansible
