@@ -53,11 +53,12 @@
   };
 
   programs.bash = {
-	enable = true;
-	shellAliases = {
-		ll = "ls -l";
-		".." = "cd ..";
-	};
+	  enable = true;
+	  shellAliases = {
+	  	ll = "ls -l";
+	  	".." = "cd ..";
+      rebuild = "sudo nixos-rebuild switch && home-manager switch --flake ~./dotfiles"
+	  };
   };
 
   programs.home-manager.enable = true;
