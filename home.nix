@@ -15,6 +15,36 @@
   fonts.fontconfig.enable = true;
   home.packages = [
 	pkgs.nerd-fonts.jetbrains-mono
+    texliveMedium
+    zathura
+    #emacs 
+    dig
+    gcc
+    gdb
+    python3
+    ltspice
+    wine
+    xxd
+    syncthing
+    clang
+    gnuradio
+    darktable
+    krita
+    #rstudio
+    wireshark
+    jupyter
+    ghidra
+    terraform
+    ansible
+
+    obsidian
+    discord
+    spotify
+    keepassxc
+    signal-desktop
+    libreoffice-qt
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+
   ];
   home.file = {
   };
